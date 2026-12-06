@@ -5,12 +5,12 @@ struct CategoryCard: View {
     
     var body: some View {
         VStack {
-            Image(model.iconName)
+            Image(model.image.rawValue)
                 .resizable()
                 .scaledToFit()
                 .frame(height: 120)
                 .padding(.top, 70)
-            Text(model.iconName)
+            Text(model.category.name)
                 .font(.appSubtitle)
                 .padding(.bottom, 70)
         }

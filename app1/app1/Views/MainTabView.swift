@@ -12,7 +12,7 @@ struct MainTabView: View {
                     Label {
                         Text(tab.title)
                     } icon: {
-                        Image(tab.icon)
+                        Image(tab.icon.rawValue)
                             .renderingMode(viewModel.selection == tab ? .template : .original)
                     }
                 }

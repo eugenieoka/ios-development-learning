@@ -4,15 +4,15 @@ struct CategoryCardModel {
     
     let category: Category
     
-    var iconName: String {
+    var image: ImageName.Category {
         switch category.name.uppercased() {
-        case "SOFAS":     return "Couch"
-        case "TABLES":    return "Table"
-        case "CHAIRS":    return "Chair"
-        case "LAMPS":     return "Lamp"
-        case "WARDROBES": return "Wardrobe"
-        case "BEDS":      return "Bed"
-        default:          return "collection"
+        case "SOFAS":     return .couch
+        case "TABLES":    return .table
+        case "CHAIRS":    return .chair
+        case "LAMPS":     return .lamp
+        case "WARDROBES": return .wardrobe
+        case "BEDS":      return .bed
+        default:          return .fail
         }
     }
 }
