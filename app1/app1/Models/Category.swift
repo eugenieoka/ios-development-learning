@@ -1,6 +1,6 @@
 import Foundation
 
-struct Category: Decodable, Identifiable {
+struct Category: Decodable, Identifiable, Hashable {
     let id: String
     let name: String
     let thumbnailUrl: String?
@@ -12,7 +12,7 @@ struct Category: Decodable, Identifiable {
     }
 }
 
-struct SubCategory: Decodable, Identifiable {
+struct SubCategory: Decodable, Identifiable, Hashable {
     let id: String
     let name: String
     let thumbnailUrl: String?
