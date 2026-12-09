@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CatalogView: View {
     @State private var viewModel = CatalogViewModel()
+    @Environment(Router.self) var router: Router
     
     let columns = [GridItem(.flexible()), GridItem(.flexible())]
     
@@ -12,7 +13,11 @@ struct CatalogView: View {
             } else {
                 LazyVGrid(columns: columns, spacing: 32) {
                     ForEach(viewModel.categories) { category in
-                        CategoryCard(model: CategoryCardModel(category: category))
+                        Button {
+                            router.push(.category(category))
+                        } label: {
+                            CategoryCard(model: CategoryCardModel(category: category))
+                        }
                     }
                 }
                 .padding(.horizontal, 12)
