@@ -3,16 +3,21 @@ import SwiftUI
 struct MainTabView: View {
     @State private var viewModel = MainTabViewModel()
     
+    @State private var catalogRouter = Router()
+    @State private var favoritesRouter = Router()
+    @State private var cartRouter = Router()
+    @State private var settingsRouter = Router()
+    
     var body: some View {
         TabView(selection: $viewModel.selection) {
             ForEach(viewModel.tabs, id: \.self) { tab in
                 Tab(value: tab) {
-                    content(for: tab)
+                    TabNavigationStack(tab: tab, router: router(for: tab))
                 } label: {
                     Label {
                         Text(tab.title)
                     } icon: {
-                        Image(tab.icon)
+                        Image(tab.icon.rawValue)
                             .renderingMode(viewModel.selection == tab ? .template : .original)
                     }
                 }
@@ -21,17 +26,12 @@ struct MainTabView: View {
         .tint(.appOliv)
     }
     
-    @ViewBuilder
-    private func content(for tab: Tabs) -> some View {
+    private func router(for tab: Tabs) -> Router {
         switch tab {
-        case .catalog:
-            CatalogView()
-        case .favorites:
-            Text("Favorites")
-        case .cart:
-            Text("Cart")
-        case .settings:
-            Text("Settings")
+        case .catalog:   return catalogRouter
+        case .favorites: return favoritesRouter
+        case .cart:      return cartRouter
+        case .settings:  return settingsRouter
         }
     }
 }

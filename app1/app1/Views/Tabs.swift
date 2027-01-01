@@ -6,12 +6,12 @@ enum Tabs: String, CaseIterable {
     case cart
     case settings
     
-    var icon: String {
+    var icon: ImageName.Tab {
         switch self {
-        case .catalog: return "collection"
-        case .favorites: return "heart"
-        case .cart: return "cart"
-        case .settings: return "glyph"
+        case .catalog: return .catalog
+        case .favorites: return .favorites
+        case .cart: return .cart
+        case .settings: return .settings
         }
     }
     

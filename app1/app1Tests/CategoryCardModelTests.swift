@@ -10,32 +10,32 @@ struct CategoryCardModelTests {
         
         let sofas = Category(id: "1", name: "SOFAS", thumbnailUrl: nil, subcategories: nil)
         let sofasModel = CategoryCardModel(category: sofas)
-        #expect(sofasModel.iconName == "Couch")
+        #expect(sofasModel.image == .couch)
         
         let tables = Category(id: "2", name: "TABLES", thumbnailUrl: nil, subcategories: nil)
         let tablesModel = CategoryCardModel(category: tables)
-        #expect(tablesModel.iconName == "Table")
+        #expect(tablesModel.image == .table)
         
         let chairs = Category(id: "3", name: "CHAIRS", thumbnailUrl: nil, subcategories: nil)
         let chairsModel = CategoryCardModel(category: chairs)
-        #expect(chairsModel.iconName == "Chair")
+        #expect(chairsModel.image == .chair)
         
         let lamps = Category(id: "4", name: "LAMPS", thumbnailUrl: nil, subcategories: nil)
         let lampsModel = CategoryCardModel(category: lamps)
-        #expect(lampsModel.iconName == "Lamp")
+        #expect(lampsModel.image == .lamp)
         
         let wardrobes = Category(id: "5", name: "WARDROBES", thumbnailUrl: nil, subcategories: nil)
         let wardrobesModel = CategoryCardModel(category: wardrobes)
-        #expect(wardrobesModel.iconName == "Wardrobe")
+        #expect(wardrobesModel.image == .wardrobe)
         
         let beds = Category(id: "6", name: "BEDS", thumbnailUrl: nil, subcategories: nil)
         let bedsModel = CategoryCardModel(category: beds)
-        #expect(bedsModel.iconName == "Bed")
+        #expect(bedsModel.image == .bed)
     }
     
     @Test("Collection for unknown category")
     func testUnknownCategory() {
         let unknownCategory = Category(id: "99", name: "UNKNOWN", thumbnailUrl: nil, subcategories: nil)
         let model = CategoryCardModel(category: unknownCategory)
-        #expect(model.iconName == "collection")
+        #expect(model.image == .fail)
     }}

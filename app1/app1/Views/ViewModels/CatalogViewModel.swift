@@ -6,6 +6,12 @@ class CatalogViewModel {
     var isLoading = false
     var errorMessage: String?
     
+    var searchText = ""
+    var filteredCategories: [Category] {
+        guard !searchText.isEmpty else { return categories }
+        return categories.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+    }
+    
     var usedForUnitTesting: Bool = false
     
     private func fromMockData() {
