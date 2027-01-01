@@ -28,4 +28,37 @@ struct CatalogViewModelTests {
         #expect(shelves?.thumbnailUrl == nil)
         #expect(shelves?.subcategories == nil)
     }
+    
+    private func makeLoadedViewModel() -> CatalogViewModel {
+        let viewModel = CatalogViewModel()
+        viewModel.loadCategories()
+        return viewModel
+    }
+    
+    @Test("Empty search returns all categories")
+       func emptySearchReturnsAll() {
+           let viewModel = makeLoadedViewModel()
+           
+           #expect(viewModel.filteredCategories.count == 9)
+           #expect(viewModel.filteredCategories == viewModel.categories)
+       }
+    
+    @Test("Search is case-insensitive")
+    func searchIsCaseInsensitive() {
+        let viewModel = makeLoadedViewModel()
+
+        viewModel.searchText = "so"
+        #expect(viewModel.filteredCategories.map(\.name) == ["SOFAS"])
+
+        viewModel.searchText = "TaBlEs"
+        #expect(viewModel.filteredCategories.map(\.name) == ["TABLES"])
+    }
+    
+    @Test("Search returns empty for unknown query")
+    func searchReturnsEmptyForUnknownQuery() {
+        let viewModel = makeLoadedViewModel()
+
+        viewModel.searchText = "hbhbuv"
+        #expect(viewModel.filteredCategories.isEmpty)
+    }
 }

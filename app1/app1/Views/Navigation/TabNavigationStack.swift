@@ -20,7 +20,7 @@ struct TabNavigationStack: View {
                 .navigationTitle(tab.title)
                 .navigationDestination(for : Route.self) { route in
                     switch route {
-                    case .category(let category) : CategoryView(category: category)
+                    case .category(let category): CategoryView(category: category)
                     }
                 }
         }
